@@ -142,4 +142,36 @@ df_mat_final = df_mat_final.filter(col("valor").isNotNull()) \
 
 df_mat_final.select("ano", "id_escola", "variavel", "tipo_atributo", "valor").show(5)
 
+# =======================================================================
+# PASSO 0: SALVAR OS RESULTADOS EM PARQUET
+# =======================================================================
+print("\n" + "="*60)
+print("SALVANDO DADOS EM PARQUET...")
+print("="*60)
+
+caminho_base_saida = "/opt/spark/data/processed"
+
+# 1. Salva Tabela 1: School Info
+print("Salvando School Info...")
+df_info.write \
+    .mode("overwrite") \
+    .partitionBy("ano") \
+    .parquet(f"{caminho_base_saida}/school_info")
+
+# 2. Salva Tabela 2: Infraestrutura
+print("Salvando Infraestrutura...")
+df_infra_final.write \
+    .mode("overwrite") \
+    .partitionBy("ano") \
+    .parquet(f"{caminho_base_saida}/infrastructure")
+
+# 3. Salva Tabela 3: Matrícula
+print("Salvando Matrícula...")
+df_mat_final.write \
+    .mode("overwrite") \
+    .partitionBy("ano") \
+    .parquet(f"{caminho_base_saida}/enrollment")
+
+print("Processamento e salvamento concluídos com sucesso!")
+
 spark.stop()

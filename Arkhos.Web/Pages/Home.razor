@@ -1,0 +1,56 @@
+﻿@page "/"
+@inject HttpClient Http
+
+<PageTitle>Arkhos - Escolas</PageTitle>
+
+<h1>Censo Escolar - Alagoas (2017)</h1>
+<p>Dados lidos do Apache Spark via formato Parquet.</p>
+
+@if (escolas == null)
+{
+    <p><em>Carregando os dados da API...</em></p>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Código INEP</th>
+                <th>Nome da Escola</th>
+                <th>Endereço</th>
+                <th>Telefone</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var escola in escolas)
+            {
+                <tr>
+                    <td>@escola.IdEscola</td>
+                    <td>@escola.NomeEscola</td>
+                    <td>@escola.Endereco</td>
+                    <td>@escola.Telefone</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private SchoolInfo[]? escolas;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // ATENÇÃO: Verifique se a porta 5066 é a correta onde a sua API está a rodar!
+        escolas = await Http.GetFromJsonAsync<SchoolInfo[]>("http://localhost:5066/api/schools/info/2017");
+    }
+
+    // Modelo replicado do Backend para o Frontend entender o JSON
+    public class SchoolInfo
+    {
+        public int Ano { get; set; }
+        public string? IdEscola { get; set; }
+        public string? NomeEscola { get; set; }
+        public string? Endereco { get; set; }
+        public string? Telefone { get; set; }
+    }
+}
