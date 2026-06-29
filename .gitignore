@@ -6,3 +6,10 @@ bitnami-spark/logs.txt
 Chrome
 obj
 bin
+Arkhos.Api/bin
+Arkhos.Api/obj
+Arkhos.Web/bin
+Arkhos.Web/bin
+Arkhos.Web/wwwroot/lib
+Arkhos.Web/wwwroot/sample-data
+
