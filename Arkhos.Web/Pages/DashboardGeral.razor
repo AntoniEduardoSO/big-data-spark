@@ -1,28 +1,44 @@
 @page "/dashboard"
-@using Arkhos.Web.Components <PageTitle>Arkhos BI - Visão Geral</PageTitle>
+@using Arkhos.Web.Components
 
-<div class="container-fluid mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 class="mb-0">Painel Executivo (Alagoas)</h2>
-            <p class="text-muted">Análise de matrículas e evasão escolar baseada nos microdados do INEP.</p>
-        </div>
+<PageTitle>Arkhos BI</PageTitle>
+
+<div class="dashboard-container">
+
+    <div class="dashboard-header">
+
+        <h1>Painel Executivo</h1>
+
+        <p>
+            Plataforma analítica construída com Apache Spark e Apache Parquet
+            para exploração dos microdados do Censo Escolar (INEP) referentes
+            ao estado de Alagoas.
+        </p>
+
     </div>
 
-    <div class="row g-4 mt-2">
-        <div class="col-md-6">
-            <WidgetEvasao />
-        </div>
-        <div class="col-md-6">
-            <WidgetSeries />
-        </div>
+    <section class="dashboard-section">
 
-        <div class="col-md-6">
-            <WidgetMapa />
-        </div>
+        <WidgetKpi />
 
-        <div class="col-md-6">
-            <WidgetCrescimento />
-        </div>
-    </div>
+    </section>
+
+    <section class="dashboard-section">
+
+        <WidgetPipeline />
+
+    </section>
+
+    <section class="dashboard-grid">
+
+        <WidgetCrescimento />
+
+        <WidgetTopMunicipios />
+
+        <WidgetMapa />
+
+        <WidgetEvasao />
+
+    </section>
+
 </div>

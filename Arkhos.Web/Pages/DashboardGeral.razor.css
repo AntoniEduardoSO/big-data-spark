@@ -1,0 +1,58 @@
+.dashboard-container{
+
+    padding:32px;
+
+    max-width:1700px;
+
+    margin:auto;
+}
+
+.dashboard-header{
+
+    margin-bottom:32px;
+}
+
+.dashboard-header h1{
+
+    font-size:2.2rem;
+
+    font-weight:600;
+
+    margin-bottom:4px;
+}
+
+.dashboard-header p{
+
+    color:#666;
+
+    max-width:900px;
+}
+
+.dashboard-section{
+
+    margin-bottom:28px;
+}
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,minmax(0,1fr));
+
+    gap:28px;
+}
+
+.dashboard-grid>*{
+
+    min-height:500px;
+}
+
+@media(max-width:1200px){
+
+.dashboard-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}

@@ -1,0 +1,85 @@
+@using System.Net.Http.Json
+@inject HttpClient Http
+
+@if (kpi == null)
+{
+    <div class="card p-4">
+        Carregando...
+    </div>
+}
+else
+{
+    <div class="row g-3">
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm text-center p-3">
+
+                <h6>Matrículas</h6>
+
+                <h3>@kpi.TotalMatriculas.ToString("N0")</h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm text-center p-3">
+
+                <h6>Escolas</h6>
+
+                <h3>@kpi.TotalEscolas</h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm text-center p-3">
+
+                <h6>Docentes</h6>
+
+                <h3>@kpi.TotalDocentes.ToString("N0")</h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm text-center p-3">
+
+                <h6>Turmas</h6>
+
+                <h3>@kpi.TotalTurmas.ToString("N0")</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+}
+
+@code{
+
+    private DashboardKpi? kpi;
+
+    protected override async Task OnInitializedAsync()
+    {
+        kpi = await Http.GetFromJsonAsync<DashboardKpi>(
+            "http://localhost:5066/api/dashboard/kpi");
+    }
+
+    public class DashboardKpi
+    {
+        public int TotalMatriculas { get; set; }
+
+        public int TotalDocentes { get; set; }
+
+        public int TotalTurmas { get; set; }
+
+        public int TotalEscolas { get; set; }
+    }
+}

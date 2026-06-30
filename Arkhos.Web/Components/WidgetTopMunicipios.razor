@@ -1,0 +1,50 @@
+@inject HttpClient Http
+
+@if (dados == null)
+{
+    <div class="dashboard-card">
+        Carregando...
+    </div>
+}
+else
+{
+    <div class="dashboard-card">
+
+        <h4>Municípios com Maior Evasão</h4>
+
+        <p class="text-muted">
+            Diferença entre matrículas de 2017 e 2025.
+        </p>
+
+        <RadzenChart Style="height:400px">
+
+            <RadzenBarSeries Data="@dados" CategoryProperty="Nome" ValueProperty="EvasaoAbsoluta" Title="Evasão" />
+
+            <RadzenCategoryAxis />
+
+            <RadzenValueAxis />
+
+        </RadzenChart>
+
+    </div>
+}
+
+@code {
+
+    private List<MunicipioEvasao>? dados;
+
+    protected override async Task OnInitializedAsync()
+    {
+        dados = await Http.GetFromJsonAsync<List<MunicipioEvasao>>(
+            "http://localhost:5066/api/dashboard/top-municipios");
+    }
+
+    public class MunicipioEvasao
+    {
+        public string CodigoIBGE { get; set; } = "";
+
+        public string Nome { get; set; } = "";
+
+        public int EvasaoAbsoluta { get; set; }
+    }
+}

@@ -139,5 +139,25 @@ public class DashboardController : ControllerBase
             return StatusCode(500, $"Erro interno: {ex.Message}");
         }
     }
-    
+
+    [HttpGet("kpi")]
+    public async Task<IActionResult> GetKpi()
+    {
+        var dados = await _parquetService.GetDashboardKpiAsync(2025);
+
+        return Ok(dados);
+    }
+
+    [HttpGet("top-municipios")]
+    public async Task<IActionResult> GetTopMunicipios()
+    {
+        return Ok(await _parquetService.GetEvasaoPorMunicipioAsync());
+    }
+
+    [HttpGet("pipeline")]
+    public async Task<IActionResult> Pipeline()
+    {
+        return Ok(await _parquetService.GetPipelineSummaryAsync());
+    }
+
 }
