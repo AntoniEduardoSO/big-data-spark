@@ -2,6 +2,9 @@ services:
 
   spark-master:
     image: bitnamilegacy/spark:3.5.0
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
     environment:
       - SPARK_MODE=master
       - SPARK_RPC_AUTHENTICATION_ENABLED=no

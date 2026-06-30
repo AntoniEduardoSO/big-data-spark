@@ -1,0 +1,75 @@
+@inject HttpClient Http
+
+<style>
+    .evasao-chart .rz-series-data-label {
+        fill: #ffffff !important; 
+        font-weight: bold;
+        font-size: 13px;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.4); 
+        /* A mágica aqui: empurra o texto de SVG para baixo, para dentro da barra */
+        transform: translateY(35px);
+    }
+
+    .evasao-chart g.rz-series-data-labels > path {
+        display: none !important;
+    }
+</style>
+
+<div class="card shadow-sm p-4 h-100">
+    <h4>Evasão Absoluta</h4>
+    <p class="text-muted">Queda no total de matrículas face ao ano anterior.</p>
+
+    @if (dados == null)
+    {
+        <div class="alert alert-info">A carregar métricas de evasão...</div>
+    }
+    else
+    {
+        <RadzenChart Class="evasao-chart">
+            <RadzenColumnSeries Data="@dados" CategoryProperty="Ano" ValueProperty="EvasaoAbsoluta" Title="Evadidos" Fills="@(new [] { "#0d6efd" })">
+                <RadzenSeriesDataLabels Visible="true" Formatter="@FormatarValorBarra" />
+            </RadzenColumnSeries>
+            
+            <RadzenCategoryAxis Padding="20" />
+            <RadzenValueAxis Formatter="@FormatarEixoY">
+                <RadzenGridLines Visible="true" />
+            </RadzenValueAxis>
+            <RadzenLegend Visible="false" />
+        </RadzenChart>
+    }
+</div>
+
+@code {
+    private EvasaoSummary[]? dados;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var resposta = await Http.GetFromJsonAsync<EvasaoSummary[]>("http://localhost:5066/api/dashboard/resumo-evasao");
+        
+        if (resposta != null)
+        {
+            dados = resposta.Where(x => x.EvasaoAbsoluta > 0).ToArray();
+        }
+    }
+
+    // Formatação curta para o Eixo Y (ex: 10k, 15k)
+    string FormatarEixoY(object value)
+    {
+        if (value is double num) return num >= 1000 ? (num / 1000).ToString("0") + "k" : num.ToString("0");
+        return value?.ToString() ?? "";
+    }
+
+    // Formatação truncada para caber dentro da barra de forma limpa (ex: 12.4k)
+    string FormatarValorBarra(object value)
+    {
+        if (value is double num) return num >= 1000 ? (num / 1000).ToString("0.0") + "k" : num.ToString("0");
+        return value?.ToString() ?? "";
+    }
+
+    public class EvasaoSummary
+    {
+        public int Ano { get; set; }
+        public int TotalMatriculas { get; set; }
+        public int EvasaoAbsoluta { get; set; }
+    }
+}

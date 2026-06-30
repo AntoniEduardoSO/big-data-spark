@@ -1,0 +1,50 @@
+@inject HttpClient Http
+
+<div class="card shadow-sm p-4 h-100">
+    <h4>Fluxo de Retenção (2023-2025)</h4>
+    <p class="text-muted">Acompanhamento das séries de transição chave.</p>
+
+    @if (dados == null)
+    {
+        <div class="alert alert-info">A carregar detalhes das séries...</div>
+    }
+    else
+    {
+        <RadzenChart>
+            <RadzenLineSeries Data="@dados" CategoryProperty="Ano" ValueProperty="Fund1" Title="Entrada (1º Fund)" />
+            <RadzenLineSeries Data="@dados" CategoryProperty="Ano" ValueProperty="Fund6" Title="Transição (6º Fund)" />
+            <RadzenLineSeries Data="@dados" CategoryProperty="Ano" ValueProperty="Med1" Title="Entrada (1º Médio)" />
+            <RadzenLineSeries Data="@dados" CategoryProperty="Ano" ValueProperty="Med3" Title="Saída (3º Médio)" />
+
+            <RadzenCategoryAxis Padding="20" />
+            <RadzenValueAxis Formatter="@FormatarNumeros">
+                <RadzenGridLines Visible="true" />
+            </RadzenValueAxis>
+            <RadzenLegend Position="LegendPosition.Bottom" />
+        </RadzenChart>
+    }
+</div>
+
+@code {
+    private SeriesSummary[]? dados;
+
+    protected override async Task OnInitializedAsync()
+    {
+        dados = await Http.GetFromJsonAsync<SeriesSummary[]>("http://localhost:5066/api/dashboard/resumo-series");
+    }
+
+    string FormatarNumeros(object value)
+    {
+        if (value is double num) return num >= 1000 ? (num / 1000).ToString("0") + "k" : num.ToString("0");
+        return value?.ToString() ?? "";
+    }
+
+    public class SeriesSummary
+    {
+        public int Ano { get; set; }
+        public int Fund1 { get; set; }
+        public int Fund6 { get; set; }
+        public int Med1 { get; set; }
+        public int Med3 { get; set; }
+    }
+}

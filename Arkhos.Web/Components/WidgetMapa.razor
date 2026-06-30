@@ -1,0 +1,35 @@
+@inject HttpClient Http
+@inject IJSRuntime JS
+
+<div class="card shadow-sm p-4 h-100">
+    <h4>Mapa de Calor: Evasão Histórica (2017-2025)</h4>
+
+    <div id="mapa-alagoas"
+         style="height:400px;width:100%;">
+    </div>
+</div>
+
+@code {
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        var dados = await Http.GetFromJsonAsync<HeatmapPoint[]>(
+            "http://localhost:5066/api/dashboard/mapa-evasao");
+
+        Console.WriteLine($"Quantidade recebida = {dados?.Length}");
+
+        await JS.InvokeVoidAsync(
+            "renderizarMapaEvasao",
+            (object)dados!);
+    }
+
+    public class HeatmapPoint
+    {
+        public double Lat { get; set; }
+        public double Lon { get; set; }
+        public int Intensity { get; set; }
+    }
+}

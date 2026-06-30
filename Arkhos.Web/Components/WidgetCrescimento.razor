@@ -1,0 +1,92 @@
+@inject HttpClient Http
+
+<div class="card shadow-sm p-4 h-100">
+    <h4>Evolução de Matrículas (Alagoas)</h4>
+    <p class="text-muted">Comparativo da evolução por etapa de ensino (2017–2025).</p>
+
+    @if (dadosCrescimento == null)
+    {
+        <div class="d-flex justify-content-center align-items-center" style="height:350px">
+            <div class="spinner-border text-primary"></div>
+        </div>
+    }
+    else
+    {
+        <RadzenChart Style="height:350px">
+
+            <RadzenLineSeries
+                Data="@dadosCrescimento"
+                CategoryProperty="Ano"
+                ValueProperty="TotalInfantil"
+                Title="Infantil"
+                Stroke="var(--rz-series-1)" />
+
+            <RadzenLineSeries
+                Data="@dadosCrescimento"
+                CategoryProperty="Ano"
+                ValueProperty="TotalFundamentalAI"
+                Title="Fund. Iniciais"
+                Stroke="var(--rz-series-2)" />
+
+            <RadzenLineSeries
+                Data="@dadosCrescimento"
+                CategoryProperty="Ano"
+                ValueProperty="TotalFundamentalAF"
+                Title="Fund. Finais"
+                Stroke="var(--rz-series-3)" />
+
+            <RadzenLineSeries
+                Data="@dadosCrescimento"
+                CategoryProperty="Ano"
+                ValueProperty="TotalMedio"
+                Title="Ensino Médio"
+                Stroke="var(--rz-series-4)" />
+
+            <RadzenCategoryAxis Padding="20" />
+
+            <RadzenValueAxis Formatter="@FormatarNumeros">
+                <RadzenGridLines Visible="true" />
+                <RadzenAxisTitle Text="Matrículas" />
+            </RadzenValueAxis>
+
+            <RadzenLegend Position="LegendPosition.Bottom" />
+
+        </RadzenChart>
+    }
+</div>
+
+@code {
+
+    private DashboardSummary[]? dadosCrescimento;
+
+    protected override async Task OnInitializedAsync()
+    {
+        dadosCrescimento =
+            await Http.GetFromJsonAsync<DashboardSummary[]>(
+                "http://localhost:5066/api/dashboard/resumo-crescimento");
+    }
+
+    private string FormatarNumeros(object value)
+    {
+        if (value is double numero)
+            return numero >= 1000
+                ? $"{numero / 1000:0}k"
+                : numero.ToString("0");
+
+        return value?.ToString() ?? "";
+    }
+
+    public class DashboardSummary
+    {
+        public int Ano { get; set; }
+
+        public int TotalInfantil { get; set; }
+
+        public int TotalFundamentalAI { get; set; }
+
+        public int TotalFundamentalAF { get; set; }
+
+        public int TotalMedio { get; set; }
+    }
+
+}

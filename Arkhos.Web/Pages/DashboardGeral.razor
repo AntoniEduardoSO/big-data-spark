@@ -1,0 +1,28 @@
+@page "/dashboard"
+@using Arkhos.Web.Components <PageTitle>Arkhos BI - Visão Geral</PageTitle>
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-0">Painel Executivo (Alagoas)</h2>
+            <p class="text-muted">Análise de matrículas e evasão escolar baseada nos microdados do INEP.</p>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-md-6">
+            <WidgetEvasao />
+        </div>
+        <div class="col-md-6">
+            <WidgetSeries />
+        </div>
+
+        <div class="col-md-6">
+            <WidgetMapa />
+        </div>
+
+        <div class="col-md-6">
+            <WidgetCrescimento />
+        </div>
+    </div>
+</div>
